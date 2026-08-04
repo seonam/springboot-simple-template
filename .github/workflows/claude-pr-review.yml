@@ -25,8 +25,6 @@ jobs:
       issues: write
       id-token: write
       actions: read
-    env:
-      PR_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,31 +33,15 @@ jobs:
 
       - name: Run Claude review
         uses: anthropics/claude-code-action@v1
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GITHUB_TOKEN: ${{ github.token }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          trigger_phrase: "/claude-review"
           include_fix_links: false
-          prompt: |
-            REPO: ${{ github.repository }}
-            PR NUMBER: ${{ env.PR_NUMBER }}
-
-            This is a review-only workflow triggered by /claude-review.
-
-            Review this pull request in Korean.
-            Do not edit, create, delete, commit, or push files.
-            Do not attempt to implement fixes.
-            Post exactly one top-level PR comment with:
-            - A short summary of the change
-            - Findings ordered by severity with file/line references where possible
-            - Test coverage gaps or residual risks
-            - "No blocking findings" if you find no actionable issue
-
-            Use `gh pr view` and `gh pr diff` to inspect the PR.
-            Use `gh pr comment` to post the final review comment.
+          track_progress: true
+          additional_permissions: |
+            actions: read
           claude_args: |
             --max-turns 20
-            --allowedTools "Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh run view:*),Bash(gh pr checks:*)"
+            --allowedTools "Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh run view:*),Bash(gh pr checks:*)"
             --disallowedTools "Edit,Write,MultiEdit,NotebookEditCell,Bash(git add:*),Bash(git commit:*),Bash(git rm:*),Bash(git push:*),Bash(/home/runner/work/_actions/anthropics/claude-code-action/v1/scripts/git-push.sh:*),Bash(rm:*),Bash(mv:*),Bash(cp:*),Bash(touch:*),Bash(mkdir:*),Bash(chmod:*),Bash(chown:*),Bash(sed -i:*),Bash(tee:*),Bash(curl:*),Bash(wget:*)"
-            --append-system-prompt "You are running in a review-only GitHub Actions workflow. Never modify files or push commits in this workflow. Only inspect the PR and post review feedback."
+            --append-system-prompt "You are running in a review-only GitHub Actions workflow triggered by /claude-review. Review the pull request in Korean. Never edit, create, delete, commit, or push files. Do not implement fixes. Provide a short summary, findings ordered by severity with file/line references where possible, test coverage gaps or residual risks, and say 'No blocking findings' if there are no actionable issues."
