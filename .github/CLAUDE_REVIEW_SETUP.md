@@ -1,5 +1,9 @@
 # Claude PR 리뷰 초기 설정
 
+운영 방법은 [Claude 코드 리뷰 운영 가이드](./CLAUDE_REVIEW.md), 방식별 설계와 현재
+검증 수준은 [Claude 코드 리뷰 설계, 현황과 개선안](./CLAUDE_REVIEW_ARCHITECTURE.md)을
+참고한다.
+
 ## 1. Claude token 발급
 
 로컬에서 Claude Code에 로그인한 뒤 token을 발급한다.
@@ -54,7 +58,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - uses: anthropics/claude-code-action@v1
+      - uses: anthropics/claude-code-action@v1.0.184
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           trigger_phrase: "/claude-review"
