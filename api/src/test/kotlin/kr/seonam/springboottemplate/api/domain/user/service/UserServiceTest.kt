@@ -20,23 +20,26 @@ internal class UserServiceTest {
 
     @Test
     fun `샘플 테스트 1`() {
-        whenever(userReader.getByUserId(any())).thenReturn(User(1, "name", "010"))
+        whenever(userReader.getByUserId(any())).thenReturn(User(1, "name", "01012345678"))
 
         val response = sut.getByUserId(1)
 
         assertNotNull(response)
+        assertEquals("010-1234-5678", response.phoneDisplay)
+        assertEquals("010-****-5678", response.phoneMasked)
     }
 
     @Test
     fun `샘플 테스트 2`() {
-        Mockito.`when`(userCreator.create(any())).thenReturn(User(1, "name", "010"))
+        Mockito.`when`(userCreator.create(any())).thenReturn(User(1, "name", "01012345678"))
 
         val response =
             sut.create(
-                CreateUserBody("name", "010"),
+                CreateUserBody(" name ", "010-1234-5678"),
             )
 
         assertEquals("name", response.name)
-        assertEquals("010", response.phone)
+        assertEquals("01012345678", response.phone)
+        assertEquals("5678", response.phoneLastDigits)
     }
 }

@@ -24,4 +24,13 @@ class User(
         length = 20,
     )
     val phone: String,
-) : BaseEntity()
+) : BaseEntity() {
+    private val userPhone: UserPhone
+        get() = UserPhone.from(phone)
+
+    fun phoneLastDigits(): String = userPhone.lastDigits()
+
+    fun maskedPhone(): String = userPhone.masked()
+
+    fun displayPhone(): String = userPhone.display()
+}
