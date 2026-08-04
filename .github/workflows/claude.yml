@@ -102,7 +102,7 @@ jobs:
             Briefly explain this repository structure.
             If possible, run `./gradlew --version` to confirm the Gradle and Java environment.
             Do not edit, create, delete, or commit files.
-          track_progress: true
+          display_report: true
           additional_permissions: |
             actions: read
           claude_args: |
