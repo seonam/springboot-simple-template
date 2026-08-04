@@ -26,7 +26,7 @@ jobs:
       ))
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       pull-requests: write
       issues: write
       id-token: write
@@ -57,9 +57,10 @@ jobs:
           additional_permissions: |
             actions: read
           claude_args: |
-            --max-turns 10
-            --allowedTools "Bash(./gradlew --version),Bash(./gradlew test),Bash(./gradlew check),Bash(./gradlew build),Bash(./gradlew clean build),Bash(./gradlew ktlintCheck),Bash(./gradlew :core:test),Bash(./gradlew :api:test),Bash(./gradlew :api:integrationTest),Bash(./gradlew :api:check)"
-            --append-system-prompt "This repository is a Kotlin/Spring Boot Gradle multi-module project. Prefer focused tests for small changes and run ./gradlew clean build for final verification when the change warrants it."
+            --max-turns 20
+            --allowedTools "Read,Glob,Grep,LS,Bash(pwd),Bash(ls),Bash(ls:*),Bash(rg:*),Bash(cat:*),Bash(sed -n:*),Bash(nl:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git branch:*),Bash(git remote:*),Bash(git rev-parse:*),Bash(git ls-files:*),Bash(git grep:*),Bash(./gradlew --version),Bash(./gradlew test),Bash(./gradlew check),Bash(./gradlew build),Bash(./gradlew clean build),Bash(./gradlew ktlintCheck),Bash(./gradlew :core:test),Bash(./gradlew :api:test),Bash(./gradlew :api:integrationTest),Bash(./gradlew :api:check),Bash(./gradlew :core:test :api:test),Bash(./gradlew :core:test :api:test ktlintCheck)"
+            --disallowedTools "Edit,Write,MultiEdit,NotebookEditCell,Bash(git add:*),Bash(git commit:*),Bash(git rm:*),Bash(git push:*),Bash(/home/runner/work/_actions/anthropics/claude-code-action/v1/scripts/git-push.sh:*),Bash(rm:*),Bash(mv:*),Bash(cp:*),Bash(touch:*),Bash(mkdir:*),Bash(chmod:*),Bash(chown:*),Bash(sed -i:*),Bash(tee:*),Bash(curl:*),Bash(wget:*)"
+            --append-system-prompt "This repository is a Kotlin/Spring Boot Gradle multi-module project. For review requests, inspect the PR diff and provide findings without editing files unless the user explicitly asks for implementation. Prefer focused tests for small changes and run ./gradlew clean build for final verification when the change warrants it."
 
   claude-pr-smoke-test:
     if: |
