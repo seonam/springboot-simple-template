@@ -7,6 +7,6 @@ data class UserCreateOption(
     fun toUser(): User =
         User(
             name = name,
-            phone = phone,
+            phone = UserPhone.from(phone).normalized(),
         )
 }

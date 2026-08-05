@@ -18,3 +18,9 @@ open class NotFoundException(
 ) : TemplateException(message) {
     override fun getCode(): HttpStatus = HttpStatus.NOT_FOUND
 }
+
+open class BadRequestException(
+    override val message: String,
+) : TemplateException(message) {
+    override fun getCode(): HttpStatus = HttpStatus.BAD_REQUEST
+}
